@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小学语文精品互动课件 -《笑声回来了》</title>
+    <!-- 引入 Tailwind CSS 带来精美现代的视觉设计 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Animate.css 带来活泼生动的动画 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Inter:wght@400;600;700&display=swap');
+        
+        .font-kids {
+            font-family: 'ZCOOL KuaiLe', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #FFF9E6 0%, #E8F5E9 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 自定义 3D 门翻转动画 */
+        .door-container {
+            perspective: 1000px;
+        }
+        .door {
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: left center;
+        }
+        .door.open {
+            transform: rotateY(-110deg);
+        }
+
+        /* 呼吸灯特效 */
+        .breath-btn {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+            50% { transform: scale(1.05); box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.4); }
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between p-4 md:p-6 font-sans text-gray-800">
+
+    <!-- 顶部状态栏 -->
+    <header class="w-full max-w-5xl mx-auto flex justify-between items-center bg-white/80 backdrop-blur-md p-4 rounded-2xl shadow-sm mb-4 border border-amber-100">
+        <div class="flex items-center space-x-3">
+            <span class="text-3xl">🏡</span>
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold text-amber-600 font-kids">笑声回来了</h1>
+                <p class="text-xs text-gray-500">一年级语文 · 互动探究课件</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2 bg-amber-50 px-4 py-1.5 rounded-full border border-amber-200">
+            <span class="text-xs font-semibold text-amber-700">当前环节：</span>
+            <span id="current-step-label" class="text-xs font-bold text-amber-900 font-kids">1. 导入新课</span>
+        </div>
+    </header>
+
+    <!-- 主展示区 (Slide 容器) -->
+    <main class="flex-grow w-full max-w-5xl mx-auto bg-white rounded-3xl shadow-xl border-4 border-amber-200 overflow-hidden relative min-h-[500px] flex flex-col">
+        
+        <!-- ==================== SLIDE 1: 封面导入 ==================== -->
+        <section id="slide-1" class="slide-content p-6 md:p-10 flex flex-col justify-between flex-grow">
+            <div class="text-center my-auto space-y-6">
+                <div class="inline-block animate__animated animate__bounceIn">
+                    <span class="text-7xl md:text-8xl">🚪👦👧🏡</span>
+                </div>
+                <h2 class="text-4xl md:text-6xl font-extrabold text-amber-600 font-kids tracking-wide animate__animated animate__fadeInUp">
+                    《笑声回来了》
+                </h2>
+                <p class="text-lg md:text-xl text-gray-600 max-w-md mx-auto animate__animated animate__fadeInUp animate__delay-1s">
+                    ☀️ 早上好，同学们！今天，我们要和新朋友一起打开家门，迎接最美妙的声音！
+                </p>
+            </div>
+            <div class="flex justify-center pb-4">
+                <button onclick="nextSlide()" class="breath-btn bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg transition duration-300 font-kids flex items-center space-x-2">
+                    <span>敲敲门，开始上课！</span>
+                    <span class="text-xl">✊🚪</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: 听音辨人 (猜声音) ==================== -->
+        <section id="slide-2" class="slide-content p-6 md:p-10 flex flex-col justify-between flex-grow hidden">
+            <div class="space-y-4">
+                <div class="text-center">
+                    <span class="bg-amber-100 text-amber-800 text-sm font-semibold px-3 py-1 rounded-full font-kids">第一步：听音辨人</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-amber-700 mt-2 font-kids">👂 猜猜是谁回来了？</h2>
+                    <p class="text-sm text-gray-500 mt-1">老师点击播放声音，请同学们闭上小眼睛，用小耳朵仔细听哦！</p>
+                </div>
+
+                <!-- 声音触发区 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto pt-4">
+                    <!-- 声音1 -->
+                    <button onclick="playVoice('dad')" class="bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 p-4 rounded-2xl flex items-center justify-between transition-all group active:scale-95 shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-3xl bg-blue-200 p-2 rounded-xl group-hover:scale-110 transition-transform">🔊</span>
+                            <div class="text-left">
+                                <span class="font-bold text-blue-900 font-kids block">神秘声音 A</span>
+                                <span class="text-xs text-blue-600">“我回来了！今天买了你最爱吃的东西哦！”</span>
+                            </div>
+                        </div>
+                    </button>
+                    <!-- 声音2 -->
+                    <button onclick="playVoice('mom')" class="bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 p-4 rounded-2xl flex items-center justify-between transition-all group active:scale-95 shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-3xl bg-pink-200 p-2 rounded-xl group-hover:scale-110 transition-transform">🔊</span>
+                            <div class="text-left">
+                                <span class="font-bold text-pink-900 font-kids block">神秘声音 B</span>
+                                <span class="text-xs text-pink-600">“宝贝，看妈妈给你带了什么好玩的礼物？”</span>
+                            </div>
+                        </div>
+                    </button>
+                    <!-- 声音3 -->
+                    <button onclick="playVoice('brother')" class="bg-green-50 hover:bg-green-100 border-2 border-green-200 p-4 rounded-2xl flex items-center justify-between transition-all group active:scale-95 shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-3xl bg-green-200 p-2 rounded-xl group-hover:scale-110 transition-transform">🔊</span>
+                            <div class="text-left">
+                                <span class="font-bold text-green-900 font-kids block">神秘声音 C</span>
+                                <span class="text-xs text-green-600">“哈哈，老弟！我放学啦，我们去踢球吧！”</span>
+                            </div>
+                        </div>
+                    </button>
+                    <!-- 声音4 -->
+                    <button onclick="playVoice('sister')" class="bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 p-4 rounded-2xl flex items-center justify-between transition-all group active:scale-95 shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-3xl bg-purple-200 p-2 rounded-xl group-hover:scale-110 transition-transform">🔊</span>
+                            <div class="text-left">
+                                <span class="font-bold text-purple-900 font-kids block">神秘声音 D</span>
+                                <span class="text-xs text-purple-600">“哎呀，我的作业本落在家啦，快帮我开开门！”</span>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- 答题交互 -->
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-100 max-w-2xl mx-auto text-center">
+                    <p class="font-kids text-amber-950 font-bold text-base mb-2">💡 老师提问：</p>
+                    <p class="text-sm text-gray-700">你是通过哪些词语或声音的粗细，猜出他们是谁的呢？请大声说出你的理由！</p>
+                    <div class="mt-3 flex justify-center space-x-3">
+                        <button onclick="revealRole('dad')" class="bg-blue-500 hover:bg-blue-600 text-white text-xs px-3 py-1.5 rounded-lg font-bold shadow-sm transition-all">公布 A 答案</button>
+                        <button onclick="revealRole('mom')" class="bg-pink-500 hover:bg-pink-600 text-white text-xs px-3 py-1.5 rounded-lg font-bold shadow-sm transition-all">公布 B 答案</button>
+                        <button onclick="revealRole('brother')" class="bg-green-500 hover:bg-green-600 text-white text-xs px-3 py-1.5 rounded-lg font-bold shadow-sm transition-all">公布 C 答案</button>
+                        <button onclick="revealRole('sister')" class="bg-purple-500 hover:bg-purple-600 text-white text-xs px-3 py-1.5 rounded-lg font-bold shadow-sm transition-all">公布 D 答案</button>
+                    </div>
+                    <!-- 答案动态显示区 -->
+                    <div id="answer-box" class="mt-3 text-lg font-bold text-amber-700 font-kids h-6"></div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center border-t pt-4 mt-4">
+                <button onclick="prevSlide()" class="text-gray-500 hover:text-gray-800 font-bold text-sm flex items-center space-x-1">
+                    <span>上一步</span>
+                </button>
+                <button onclick="nextSlide()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm px-6 py-2.5 rounded-full shadow-md transition duration-200">
+                    大声说完了，下一页 👉
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: 亲戚印象大提问 ==================== -->
+        <section id="slide-3" class="slide-content p-6 md:p-10 flex flex-col justify-between flex-grow hidden">
+            <div class="my-auto space-y-6">
+                <div class="text-center">
+                    <span class="bg-amber-100 text-amber-800 text-sm font-semibold px-3 py-1 rounded-full font-kids">第二步：温情畅谈</span>
+                    <h2 class="text-2xl md:text-4xl font-bold text-amber-700 mt-2 font-kids">🏡 家里人回来时，最爱说什么？</h2>
+                    <p class="text-sm text-gray-500 mt-1">每个人的家人都有独特的敲门方式和口头禅，想一想，说一说！</p>
+                </div>
+
+                <!-- 启发式提示卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto pt-2">
+                    <div class="bg-yellow-50 p-4 rounded-2xl border border-yellow-200 flex flex-col items-center text-center space-y-2 animate__animated animate__zoomIn">
+                        <span class="text-4xl">👴👵</span>
+                        <h3 class="font-bold text-yellow-800 font-kids">外公/外婆/爷爷/奶奶</h3>
+                        <p class="text-xs text-gray-600">是不是一到家，就笑呵呵地喊你的小名，问你肚子饿不饿？</p>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-2xl border border-orange-200 flex flex-col items-center text-center space-y-2 animate__animated animate__zoomIn animate__delay-1s">
+                        <span class="text-4xl">👨‍💼👩‍💼</span>
+                        <h3 class="font-bold text-orange-800 font-kids">叔叔/阿姨/姑姑/舅舅</h3>
+                        <p class="text-xs text-gray-600">每次来家里，是不是都会带来大包小包的零食和玩具，声音最响亮？</p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-2xl border border-blue-200 flex flex-col items-center text-center space-y-2 animate__animated animate__zoomIn animate__delay-2s">
+                        <span class="text-4xl">🐾🎒</span>
+                        <h3 class="font-bold text-blue-800 font-kids">其他奇妙的角色</h3>
+                        <p class="text-xs text-gray-600">家里的宠物、或是淘气的表哥表姐，又是怎么让人隔着门就知道是谁回来了？</p>
+                    </div>
+                </div>
+
+                <!-- 口语交际引路人 -->
+                <div class="max-w-2xl mx-auto bg-amber-50 p-4 rounded-xl border border-amber-200 flex items-center space-x-4">
+                    <span class="text-3xl">🎤</span>
+                    <div>
+                        <p class="text-sm font-bold text-amber-900 font-kids">口语小贴士：</p>
+                        <p class="text-xs text-amber-800">“我每次听到叔叔大喊‘开门呀，快递到啦！’，我就知道他来了，因为他的声音特别像个大喇叭！”</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center border-t pt-4 mt-4">
+                <button onclick="prevSlide()" class="text-gray-500 hover:text-gray-800 font-bold text-sm flex items-center space-x-1">
+                    <span>上一步</span>
+                </button>
+                <button onclick="nextSlide()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm px-6 py-2.5 rounded-full shadow-md transition duration-200">
+                    我的分享最棒了，下一页 👉
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: 角色扮演互动游戏 ==================== -->
+        <section id="slide-4" class="slide-content p-6 md:p-10 flex flex-col justify-between flex-grow hidden">
+            <div class="space-y-4">
+                <div class="text-center">
+                    <span class="bg-amber-100 text-amber-800 text-sm font-semibold px-3 py-1 rounded-full font-kids">第三步：角色扮演模仿秀</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-amber-700 mt-2 font-kids">🎭 声音模仿挑战赛</h2>
+                    <p class="text-sm text-gray-500 mt-1">找好你左右两边的同桌伙伴！两人一组，一人当“神秘家属”，一人猜猜TA是谁！</p>
+                </div>
+
+                <!-- 游戏辅助控制台 -->
+                <div class="max-w-xl mx-auto bg-rose-50 border-2 border-rose-200 p-6 rounded-3xl text-center space-y-4 shadow-sm">
+                    <div class="flex justify-center items-center space-x-2">
+                        <span class="text-2xl">⏳</span>
+                        <span id="timer-display" class="text-4xl font-black text-rose-600 font-kids">45</span>
+                        <span class="text-lg font-bold text-rose-800 font-kids">秒倒计时</span>
+                    </div>
+
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="startGameTimer()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm px-4 py-2 rounded-xl shadow-md transition active:scale-95">
+                            ⏱️ 启动倒计时
+                        </button>
+                        <button onclick="resetGameTimer()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold text-sm px-4 py-2 rounded-xl transition">
+                            🔄 重置
+                        </button>
+                    </div>
+
+                    <!-- 动态抽取模仿角色卡 -->
+                    <div class="border-t border-rose-200 pt-4 mt-2">
+                        <p class="text-xs text-rose-700 font-semibold mb-2">不知道学谁？点这里悄悄抽取一个神秘人去模仿：</p>
+                        <button onclick="drawRole()" class="bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-xs px-4 py-2 rounded-full shadow-sm transition active:scale-95 font-kids">
+                            🃏 抽取神秘身份卡
+                        </button>
+                        <div id="role-card-display" class="mt-3 text-base font-bold text-amber-800 font-kids h-8 flex justify-center items-center">
+                            点击上方按钮，悄悄看看要模仿谁...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 交际指南 -->
+                <div class="max-w-xl mx-auto flex items-start space-x-3 text-xs text-gray-600 bg-amber-50 p-3 rounded-xl border border-amber-100">
+                    <span class="text-lg">💡</span>
+                    <div>
+                        <p class="font-bold text-amber-900">交际规则：</p>
+                        <p class="mt-0.5">一人学爸爸、妈妈或任何一位熟悉亲戚的经典口吻（可以用小粗音、小细音、温柔的声音），另一位同学要回答：“我猜你是……因为你的声音……”。然后再交换角色！</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center border-t pt-4 mt-4">
+                <button onclick="prevSlide()" class="text-gray-500 hover:text-gray-800 font-bold text-sm flex items-center space-x-1">
+                    <span>上一步</span>
+                </button>
+                <button onclick="nextSlide()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm px-6 py-2.5 rounded-full shadow-md transition duration-200">
+                    好玩极了，去读课文 👉
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: 全屏课文朗读 (拼音大版面) ==================== -->
+        <section id="slide-5" class="slide-content p-6 md:p-12 flex flex-col justify-between flex-grow hidden">
+            <div class="text-center my-auto space-y-8 max-w-4xl mx-auto">
+                <span class="bg-amber-100 text-amber-800 text-sm font-semibold px-3 py-1 rounded-full font-kids">第四步：课文大声读</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-amber-600 font-kids tracking-wide animate__animated animate__fadeIn">
+                    📖 跟着老师大声读课文！
+                </h2>
+                
+                <!-- 大字体全屏拼音课文 -->
+                <div class="bg-amber-50/60 border-2 border-amber-100 p-8 md:p-12 rounded-3xl shadow-inner space-y-8 text-center animate__animated animate__zoomIn">
+                    <div class="space-y-2">
+                        <ruby class="text-2xl md:text-4xl font-extrabold text-amber-950 font-kids leading-loose">门开了，<rt class="text-sm md:text-lg text-amber-700 tracking-widest">mén kāi le</rt></ruby>
+                    </div>
+                    <div class="space-y-2">
+                        <ruby class="text-2xl md:text-4xl font-extrabold text-amber-950 font-kids leading-loose">爸爸妈妈笑着回来了。<rt class="text-sm md:text-lg text-amber-700 tracking-widest">bà ba mā ma xiào zhe huí lái le</rt></ruby>
+                    </div>
+                    
+                    <div class="h-px bg-amber-200/50 my-4"></div>
+                    
+                    <div class="space-y-2">
+                        <ruby class="text-2xl md:text-4xl font-extrabold text-amber-950 font-kids leading-loose">门开了，<rt class="text-sm md:text-lg text-amber-700 tracking-widest">mén kāi le</rt></ruby>
+                    </div>
+                    <div class="space-y-2">
+                        <ruby class="text-2xl md:text-4xl font-extrabold text-amber-950 font-kids leading-loose">哥哥姐姐笑着回来了。<rt class="text-sm md:text-lg text-amber-700 tracking-widest">gē ge jiě jie xiào zhe huí lái le</rt></ruby>
+                    </div>
+                    
+                    <div class="h-px bg-amber-200/50 my-4"></div>
+                    
+                    <div class="space-y-2">
+                        <ruby class="text-2xl md:text-4xl font-extrabold text-amber-950 font-kids leading-loose">门开了，<rt class="text-sm md:text-lg text-amber-700 tracking-widest">mén kāi le</rt></ruby>
+                    </div>
+                    <div class="space-y-2">
+                        <ruby class="text-2xl md:text-4xl font-extrabold text-amber-950 font-kids leading-loose">全家的笑声回来了。<rt class="text-sm md:text-lg text-amber-700 tracking-widest">quán jiā de xiào shēng huí lái le</rt></ruby>
+                    </div>
+                </div>
+                
+                <p class="text-sm text-gray-500 animate__animated animate__pulse animate__infinite font-kids">💡 提示：请挺直小身体，指着屏幕上的拼音，整齐、响亮地朗读！</p>
+            </div>
+            <div class="flex justify-between items-center border-t pt-4 mt-4">
+                <button onclick="prevSlide()" class="text-gray-500 hover:text-gray-800 font-bold text-sm flex items-center space-x-1">
+                    <span>上一步</span>
+                </button>
+                <button onclick="nextSlide()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm px-6 py-2.5 rounded-full shadow-md transition duration-200">
+                    读完啦，去探究每扇门 👉
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: 课文朗读与理解 (原Slide 5) ==================== -->
+        <section id="slide-6" class="slide-content p-4 md:p-8 flex flex-col justify-between flex-grow hidden">
+            <div class="space-y-4 flex-grow flex flex-col justify-between">
+                <div class="text-center">
+                    <span class="bg-amber-100 text-amber-800 text-sm font-semibold px-3 py-1 rounded-full font-kids">第五步：课文探究 & 理解</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-amber-700 mt-2 font-kids">🚪 猜一猜，门后住着谁？</h2>
+                    <p class="text-sm text-gray-500 mt-0.5">请同学们先根据拼音和刚才的朗读，猜一猜第一、二、三扇门后分别是谁。大声说出来，然后由老师揭秘！</p>
+                </div>
+
+                <!-- 三折互动“开门”场景 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto w-full my-auto py-2">
+                    <!-- 第一扇门 -->
+                    <div class="bg-amber-50/50 p-4 rounded-2xl border border-amber-100 flex flex-col items-center">
+                        <div class="door-container w-24 h-36 bg-amber-800 rounded-xl relative shadow-md overflow-hidden flex items-center justify-center cursor-pointer" onclick="toggleDoor(1)">
+                            <!-- 门背后的内容 -->
+                            <div class="absolute inset-0 bg-blue-100 flex flex-col items-center justify-center text-center p-2">
+                                <span class="text-3xl">👨‍👩‍👦</span>
+                                <span class="text-[10px] text-blue-800 font-bold">爸爸妈妈</span>
+                            </div>
+                            <!-- 门板 -->
+                            <div id="door-1" class="door absolute inset-0 bg-rose-600 border-2 border-amber-400 rounded-xl flex items-center justify-end pr-2 shadow-inner">
+                                <div class="w-4 h-4 bg-yellow-400 rounded-full border border-amber-600"></div> <!-- 门把手 -->
+                            </div>
+                        </div>
+                        <!-- 第一节拼音文字 (未开门时隐藏，开启后显示) -->
+                        <div class="mt-3 text-center min-h-[50px] flex flex-col justify-center items-center">
+                            <ruby class="text-sm md:text-base font-bold text-amber-900 font-kids block">门开了，<rt>mén kāi le</rt></ruby>
+                            <div id="text-reveal-1" class="mt-1 transition-all duration-300">
+                                <span class="text-xs text-amber-500 font-bold border border-dashed border-amber-300 bg-amber-50 px-2 py-0.5 rounded-full">❓ 谁回来了？</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 第二扇门 -->
+                    <div class="bg-amber-50/50 p-4 rounded-2xl border border-amber-100 flex flex-col items-center">
+                        <div class="door-container w-24 h-36 bg-amber-800 rounded-xl relative shadow-md overflow-hidden flex items-center justify-center cursor-pointer" onclick="toggleDoor(2)">
+                            <!-- 门背后的内容 -->
+                            <div class="absolute inset-0 bg-green-100 flex flex-col items-center justify-center text-center p-2">
+                                <span class="text-3xl">👦👧</span>
+                                <span class="text-[10px] text-green-800 font-bold">哥哥姐姐</span>
+                            </div>
+                            <!-- 门板 -->
+                            <div id="door-2" class="door absolute inset-0 bg-rose-600 border-2 border-amber-400 rounded-xl flex items-center justify-end pr-2 shadow-inner">
+                                <div class="w-4 h-4 bg-yellow-400 rounded-full border border-amber-600"></div> <!-- 门把手 -->
+                            </div>
+                        </div>
+                        <!-- 第二节拼音文字 (未开门时隐藏，开启后显示) -->
+                        <div class="mt-3 text-center min-h-[50px] flex flex-col justify-center items-center">
+                            <ruby class="text-sm md:text-base font-bold text-amber-900 font-kids block">门开了，<rt>mén kāi le</rt></ruby>
+                            <div id="text-reveal-2" class="mt-1 transition-all duration-300">
+                                <span class="text-xs text-amber-500 font-bold border border-dashed border-amber-300 bg-amber-50 px-2 py-0.5 rounded-full">❓ 谁回来了？</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 第三扇门 -->
+                    <div class="bg-amber-50/50 p-4 rounded-2xl border border-amber-100 flex flex-col items-center">
+                        <div class="door-container w-24 h-36 bg-amber-800 rounded-xl relative shadow-md overflow-hidden flex items-center justify-center cursor-pointer" onclick="toggleDoor(3)">
+                            <!-- 门背后的内容 -->
+                            <div class="absolute inset-0 bg-amber-100 flex flex-col items-center justify-center text-center p-2">
+                                <span class="text-3xl">🏠✨</span>
+                                <span class="text-[10px] text-amber-800 font-bold">全家笑声</span>
+                            </div>
+                            <!-- 门板 -->
+                            <div id="door-3" class="door absolute inset-0 bg-rose-600 border-2 border-amber-400 rounded-xl flex items-center justify-end pr-2 shadow-inner">
+                                <div class="w-4 h-4 bg-yellow-400 rounded-full border border-amber-600"></div> <!-- 门把手 -->
+                            </div>
+                        </div>
+                        <!-- 第三节拼音文字 (未开门时隐藏，开启后显示) -->
+                        <div class="mt-3 text-center min-h-[50px] flex flex-col justify-center items-center">
+                            <ruby class="text-sm md:text-base font-bold text-amber-900 font-kids block">门开了，<rt>mén kāi le</rt></ruby>
+                            <div id="text-reveal-3" class="mt-1 transition-all duration-300">
+                                <span class="text-xs text-amber-500 font-bold border border-dashed border-amber-300 bg-amber-50 px-2 py-0.5 rounded-full">❓ 谁回来了？</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 控制和提问区 -->
+                <div class="flex flex-col items-center space-y-3">
+                    <button onclick="revealAllDoors()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs px-4 py-1.5 rounded-full shadow-sm transition active:scale-95 border border-amber-300 font-kids flex items-center space-x-1">
+                        <span>✨ 一键揭晓所有门后答案</span>
+                    </button>
+                    
+                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl max-w-2xl mx-auto flex flex-col items-center text-center w-full">
+                        <p class="font-bold text-amber-950 font-kids text-base">🧐 课文智慧思考：</p>
+                        <p class="text-sm text-gray-700 mt-1">
+                            课文中总共发生了<strong>三次开门</strong>，请问第几次开门才是“全家人都回来了”？
+                        </p>
+                        <div class="flex space-x-4 mt-3">
+                            <button onclick="checkDoorAnswer(1)" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs px-4 py-2 rounded-xl transition">第一次门开 🚪</button>
+                            <button onclick="checkDoorAnswer(2)" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs px-4 py-2 rounded-xl transition">第二次门开 🚪</button>
+                            <button onclick="checkDoorAnswer(3)" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs px-4 py-2 rounded-xl shadow transition active:scale-95">第三次门开 🚪🎉</button>
+                        </div>
+                        <div id="door-answer-feedback" class="mt-2 text-sm font-bold h-6"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center border-t pt-4 mt-2">
+                <button onclick="prevSlide()" class="text-gray-500 hover:text-gray-800 font-bold text-sm flex items-center space-x-1">
+                    <span>上一步</span>
+                </button>
+                <button onclick="nextSlide()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm px-6 py-2.5 rounded-full shadow-md transition duration-200">
+                    回答完毕，进行生活迁移 👉
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 7: 生活大迁移 (原Slide 6) ==================== -->
+        <section id="slide-7" class="slide-content p-6 md:p-10 flex flex-col justify-between flex-grow hidden">
+            <div class="space-y-4">
+                <div class="text-center">
+                    <span class="bg-amber-100 text-amber-800 text-sm font-semibold px-3 py-1 rounded-full font-kids">第六步：生活大迁移</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-amber-700 mt-2 font-kids">🌸 把“笑声”带回你家</h2>
+                    <p class="text-sm text-gray-500 mt-1">同学们，课本里的笑声回来了，我们在真实生活中也要学会传递爱！</p>
+                </div>
+
+                <!-- 迁移探究问题与对白模拟器 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto pt-2">
+                    
+                    <!-- 问题互动卡 -->
+                    <div class="bg-orange-50 border border-orange-200 p-5 rounded-2xl flex flex-col justify-between space-y-4 shadow-sm">
+                        <div>
+                            <h3 class="font-bold text-orange-800 font-kids text-base">🕒 看看咱们家：</h3>
+                            <ul class="text-sm text-gray-700 space-y-3 mt-3">
+                                <li class="flex items-center space-x-2">
+                                    <span class="text-orange-500">🌅</span>
+                                    <span>每天谁最早回家？<span class="font-bold text-orange-900">(同学们抢答)</span></span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="text-indigo-500">🌌</span>
+                                    <span>谁最辛苦、最晚回家？<span class="font-bold text-indigo-950">(同学们抢答)</span></span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/80 p-3 rounded-xl border border-orange-100 text-xs text-orange-900">
+                            <strong>💡 教师点评引导：</strong> 爸爸妈妈或者长辈最晚回家，是因为他们在外面辛勤工作，为我们创造美好的生活。我们要感恩！
+                        </div>
+                    </div>
+
+                    <!-- 角色情感对话练习 -->
+                    <div class="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl flex flex-col justify-between space-y-4 shadow-sm">
+                        <div>
+                            <h3 class="font-bold text-emerald-800 font-kids text-base">🗣️ 暖心对白练习：</h3>
+                            <p class="text-xs text-emerald-700 mt-1">当爸爸妈妈拖着疲惫的身体，开门回家那一刻，我们要给他们一个大大的惊喜！</p>
+                            
+                            <div class="space-y-2 mt-4">
+                                <button onclick="playPracticeVoice('dad-welcome')" class="w-full bg-white hover:bg-emerald-100 border border-emerald-200 py-2 px-3 rounded-xl text-left text-xs font-bold text-emerald-900 flex items-center justify-between transition active:scale-[0.98]">
+                                    <span>🙋‍♂️ 对爸爸说：“爸爸，欢迎回来！”</span>
+                                    <span class="text-emerald-500">🔊 点击跟读</span>
+                                </button>
+                                <button onclick="playPracticeVoice('mom-welcome')" class="w-full bg-white hover:bg-emerald-100 border border-emerald-200 py-2 px-3 rounded-xl text-left text-xs font-bold text-emerald-900 flex items-center justify-between transition active:scale-[0.98]">
+                                    <span>🙋‍♀️ 对妈妈说：“妈妈，我想你！”</span>
+                                    <span class="text-emerald-500">🔊 点击跟读</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 真实互动麦克风动效 -->
+                        <div class="bg-white p-3 rounded-xl border border-emerald-100 flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="relative flex h-3 w-3">
+                                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                  <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                                </span>
+                                <span class="text-xs font-bold text-emerald-800">全班大声跟读练习中...</span>
+                            </div>
+                            <span class="text-xl">🎤👩‍🏫</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center border-t pt-4 mt-4">
+                <button onclick="prevSlide()" class="text-gray-500 hover:text-gray-800 font-bold text-sm flex items-center space-x-1">
+                    <span>上一步</span>
+                </button>
+                <button onclick="nextSlide()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm px-6 py-2.5 rounded-full shadow-md transition duration-200">
+                    完成练习，下课！ 🎉
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 8: 结束与技术说明 (原Slide 7) ==================== -->
+        <section id="slide-8" class="slide-content p-6 md:p-10 flex flex-col justify-between flex-grow hidden">
+            <div class="space-y-4 max-w-3xl mx-auto my-auto text-center">
+                <span class="text-6xl animate__animated animate__bounce">🎉🎓🏫</span>
+                <h2 class="text-3xl font-bold text-amber-700 font-kids">下课啦！同学们太棒了！</h2>
+                <p class="text-sm text-gray-600 mt-2">
+                    今天我们学会了仔细聆听家人的笑声、模仿家人的语气，更懂得在日常生活中用<strong>“爸爸，欢迎回来！”“妈妈，我想你！”</strong>去把真正的笑声带回每一个家庭。
+                </p>
+
+                <!-- 教师公开课加分项：所使用的前沿技术揭秘 -->
+                <div class="bg-gray-50 border border-gray-200 p-4 rounded-2xl text-left mt-6">
+                    <h3 class="text-xs font-bold text-gray-800 flex items-center space-x-2 border-b pb-2 mb-2">
+                        <span>🚀 本互动课件集成的「前沿浏览器技术」说明：</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-gray-600">
+                        <div class="bg-white p-2.5 rounded-xl border border-gray-100">
+                            <p class="font-bold text-amber-700">1. Web Speech API (智能语音合成)</p>
+                            <p class="mt-1 text-[11px] leading-relaxed">
+                                在<strong>第二步听音辨人</strong>与<strong>生活迁移对话</strong>中，程序并没有下载任何庞大的MP3音频，而是直接调用了浏览器的本地TTS合成器。通过编程改变音高(Pitch)、语速(Rate)，实时动态演绎了低沉的爸爸、温柔的妈妈、欢快的哥哥姐姐。无需任何网络资源即可实时发声。
+                            </p>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-gray-100">
+                            <p class="font-bold text-amber-700">2. CSS 3D Transforms (三维互动开门)</p>
+                            <p class="mt-1 text-[11px] leading-relaxed">
+                                <strong>第五步课文探究</strong>中，利用了CSS的 <code class="bg-gray-100 px-1 rounded">perspective</code> 3D透视、<code class="bg-gray-100 px-1 rounded">preserve-3d</code> 以及 <code class="bg-gray-100 px-1 rounded">transform-origin</code> 设定，打造了逼真的红门翻转“开门”动画，直观地帮助低年级小学生建立了课文具象理解。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center border-t pt-4 mt-4">
+                <button onclick="prevSlide()" class="text-gray-500 hover:text-gray-800 font-bold text-sm flex items-center space-x-1">
+                    <span>上一步</span>
+                </button>
+                <button onclick="goToSlide(1)" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm px-6 py-2.5 rounded-full shadow-md transition duration-200">
+                    ↩️ 回到封面
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部控制与进度指示条 -->
+    <footer class="w-full max-w-5xl mx-auto flex justify-between items-center bg-white/80 backdrop-blur-md p-4 rounded-2xl shadow-sm mt-4 border border-amber-100">
+        <!-- 进度小球 -->
+        <div class="flex space-x-2" id="progress-dots-container">
+            <!-- 由 JS 动态生成 -->
+        </div>
+        <!-- 页码 -->
+        <span id="page-number-display" class="text-xs font-bold text-amber-700 font-kids">第 1 / 8 页</span>
+    </footer>
+
+    <script>
+        // 当前 Slide 页码变量（1-8）
+        let currentSlide = 1;
+        const totalSlides = 8;
+        const stepLabels = [
+            "1. 导入新课",
+            "2. 听音辨人",
+            "3. 亲戚印象",
+            "4. 声音模仿秀",
+            "5. 课文大声读",
+            "6. 课文探究与理解",
+            "7. 生活大迁移",
+            "8. 互动总结"
+        ];
+
+        // 倒计时变量
+        let timerInterval = null;
+        let timerSeconds = 45;
+
+        // 页面加载完毕后初始化
+        window.onload = function() {
+            renderProgressDots();
+            updateSlideUI();
+        };
+
+        // 切换到具体页面
+        function goToSlide(slideNum) {
+            if (slideNum < 1 || slideNum > totalSlides) return;
+            currentSlide = slideNum;
+            updateSlideUI();
+            
+            // 每次切换页面时重置倒计时和一些临时状态
+            resetGameTimer();
+            const ansBox = document.getElementById('answer-box');
+            if (ansBox) ansBox.innerText = "";
+            const fbBox = document.getElementById('door-answer-feedback');
+            if (fbBox) fbBox.innerText = "";
+
+            // 如果离开或重新进入第6页，重置各扇门及其文字状态，以便重新进行课堂提问猜谜
+            if (slideNum !== 6) {
+                resetDoors();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                goToSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                goToSlide(currentSlide - 1);
+            }
+        }
+
+        // 更新幻灯片界面显隐
+        function updateSlideUI() {
+            // 隐藏所有 Slide
+            for (let i = 1; i <= totalSlides; i++) {
+                const el = document.getElementById(`slide-${i}`);
+                if (el) {
+                    el.classList.add('hidden');
+                }
+            }
+            // 显示当前 Slide
+            const activeSlide = document.getElementById(`slide-${currentSlide}`);
+            if (activeSlide) {
+                activeSlide.classList.remove('hidden');
+            }
+
+            // 更新页眉和页脚文字
+            document.getElementById('current-step-label').innerText = stepLabels[currentSlide - 1];
+            document.getElementById('page-number-display').innerText = `第 ${currentSlide} / ${totalSlides} 页`;
+
+            // 更新进度圆点
+            updateProgressDots();
+        }
+
+        // 生成底部进度条圆点
+        function renderProgressDots() {
+            const container = document.getElementById('progress-dots-container');
+            container.innerHTML = "";
+            for (let i = 1; i <= totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.id = `dot-${i}`;
+                dot.className = "w-3 h-3 rounded-full transition-all duration-300 bg-amber-200 hover:bg-amber-400";
+                dot.onclick = () => goToSlide(i);
+                container.appendChild(dot);
+            }
+        }
+
+        // 更新进度圆点的激活状态
+        function updateProgressDots() {
+            for (let i = 1; i <= totalSlides; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (dot) {
+                    if (i === currentSlide) {
+                        dot.className = "w-6 h-3 rounded-full bg-amber-500 transition-all duration-300";
+                    } else if (i < currentSlide) {
+                        dot.className = "w-3 h-3 rounded-full bg-amber-300 transition-all duration-300";
+                    } else {
+                        dot.className = "w-3 h-3 rounded-full bg-amber-100 transition-all duration-300";
+                    }
+                }
+            }
+        }
+
+        // 核心技术 1: Web Speech API (TTS 动态语音播放)
+        function playVoice(character) {
+            // 首先通过 Web Audio API 合成一个可爱的门铃声，提示学生声音要出来啦！
+            playChimeEffect();
+
+            // 延迟一点发声，让铃声和说话声更有层次
+            setTimeout(() => {
+                if (!('speechSynthesis' in window)) {
+                    console.warn("当前浏览器不支持 SpeechSynthesis");
+                    return;
+                }
+
+                window.speechSynthesis.cancel(); // 停止当前所有说话，防止重叠
+
+                let text = "";
+                let pitch = 1.0;
+                let rate = 1.0;
+
+                // 设定不同人物的声音属性，代表其性格
+                switch(character) {
+                    case 'dad':
+                        text = "我回来了！今天买了你最爱吃的东西哦！哈哈哈哈！";
+                        pitch = 0.7; // 浑厚低沉
+                        rate = 0.85;
+                        break;
+                    case 'mom':
+                        text = "宝贝，看妈妈给你带了什么好玩的礼物？开开心心的一天！";
+                        pitch = 1.25; // 温柔高亢
+                        rate = 0.95;
+                        break;
+                    case 'brother':
+                        text = "哈哈，老弟！我放学啦，我们去踢球吧！快开门！";
+                        pitch = 0.95; // 阳光快速
+                        rate = 1.15;
+                        break;
+                    case 'sister':
+                        text = "哎呀，我的作业本落在家啦，快帮我开开门！拜托啦！";
+                        pitch = 1.4; // 甜美尖细
+                        rate = 1.1;
+                        break;
+                }
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.pitch = pitch;
+                utterance.rate = rate;
+                window.speechSynthesis.speak(utterance);
+            }, 600);
+        }
+
+        // Web Audio API 用于生成一个简单的“嘟——”门铃 chime 声
+        function playChimeEffect() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                
+                // 门铃声通常是双音：Ding-Dong
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5 (Ding)
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                
+                osc.start();
+                osc.stop(ctx.currentTime + 0.4);
+
+                // 第二声 Dong
+                setTimeout(() => {
+                    const osc2 = ctx.createOscillator();
+                    const gain2 = ctx.createGain();
+                    osc2.connect(gain2);
+                    gain2.connect(ctx.destination);
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(392.00, ctx.currentTime); // G4 (Dong)
+                    gain2.gain.setValueAtTime(0.3, ctx.currentTime);
+                    gain2.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+                    osc2.start();
+                    osc2.stop(ctx.currentTime + 0.5);
+                }, 200);
+
+            } catch (e) {
+                console.log("音频上下文启动失败，正常行为: ", e);
+            }
+        }
+
+        // 公布神秘声音是谁
+        function revealRole(character) {
+            const answerBox = document.getElementById('answer-box');
+            let result = "";
+            switch(character) {
+                case 'dad': result = "🎉 神秘人 A 是：【爸爸】👨"; break;
+                case 'mom': result = "🎉 神秘人 B 是：【妈妈】👩"; break;
+                case 'brother': result = "🎉 神秘人 C 是：【哥哥】👦"; break;
+                case 'sister': result = "🎉 神秘人 D 是：【姐姐】👧"; break;
+            }
+            answerBox.innerText = result;
+            answerBox.className = "mt-3 text-lg font-bold text-emerald-600 font-kids h-6 animate__animated animate__bounceIn";
+        }
+
+        // 第三步：模仿秀秘密身份卡抽取器
+        function drawRole() {
+            const roles = [
+                "👴 慈祥的外公（说话慢吞吞，喜欢摸摸胡须）",
+                "👵 温柔的奶奶（笑眯眯地，喜欢叫你宝贝儿）",
+                "👨 严厉又好玩的爸爸（声音粗粗，喜欢说：作业写完没？）",
+                "👩 忙忙碌碌的妈妈（声音甜美快速，喜欢说：今天学得怎么样？）",
+                "👦 贪玩的哥哥（说话像开机关枪，经常说：快来和我联机呀！）",
+                "👧 爱撒娇的妹妹（声音超嗲，喜欢说：哥哥/姐姐，给我吃一口嘛~）"
+            ];
+            const randomIndex = Math.floor(Math.random() * roles.length);
+            const display = document.getElementById('role-card-display');
+            display.innerText = roles[randomIndex];
+            display.className = "mt-3 text-base font-bold text-rose-600 font-kids h-8 flex justify-center items-center animate__animated animate__flash";
+        }
+
+        // 模仿秀游戏计时器
+        function startGameTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerSeconds = 45;
+            document.getElementById('timer-display').innerText = timerSeconds;
+            
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                document.getElementById('timer-display').innerText = timerSeconds;
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('timer-display').innerText = "时间到！";
+                    // 播放一个时间到的提示音
+                    playChimeEffect();
+                }
+            }, 1000);
+        }
+
+        function resetGameTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerSeconds = 45;
+            const display = document.getElementById('timer-display');
+            if (display) display.innerText = timerSeconds;
+        }
+
+        // 第四步/第五步：开门翻转及拼音文字解密逻辑
+        function toggleDoor(num) {
+            const door = document.getElementById(`door-${num}`);
+            if (door) {
+                const willOpen = !door.classList.contains('open');
+                door.classList.toggle('open');
+                playDoorCreakEffect();
+                
+                // 根据开门状态动态更新文字
+                const revealEl = document.getElementById(`text-reveal-${num}`);
+                if (revealEl) {
+                    if (willOpen) {
+                        let textHTML = "";
+                        if (num === 1) {
+                            textHTML = `<ruby class="text-sm md:text-base font-bold text-emerald-700 font-kids block animate__animated animate__zoomIn">爸爸妈妈笑着回来了。<rt>bà ba mā ma xiào zhe huí lái le</rt></ruby>`;
+                        } else if (num === 2) {
+                            textHTML = `<ruby class="text-sm md:text-base font-bold text-emerald-700 font-kids block animate__animated animate__zoomIn">哥哥姐姐笑着回来了。<rt>gē ge jiě jie xiào zhe huí lái le</rt></ruby>`;
+                        } else if (num === 3) {
+                            textHTML = `<ruby class="text-sm md:text-base font-bold text-emerald-700 font-kids block animate__animated animate__zoomIn">全家的笑声回来了。<rt>quán jiā de xiào shēng huí lái le</rt></ruby>`;
+                        }
+                        revealEl.innerHTML = textHTML;
+                    } else {
+                        // 关门时恢复拼音占位状态，增加课堂玩乐乐趣
+                        revealEl.innerHTML = `<span class="text-xs text-amber-500 font-bold border border-dashed border-amber-300 bg-amber-50 px-2 py-0.5 rounded-full">❓ 谁回来了？</span>`;
+                    }
+                }
+            }
+        }
+
+        // 重置所有门的状态为闭合和隐藏
+        function resetDoors() {
+            for (let i = 1; i <= 3; i++) {
+                const door = document.getElementById(`door-${i}`);
+                if (door) {
+                    door.classList.remove('open');
+                }
+                const revealEl = document.getElementById(`text-reveal-${i}`);
+                if (revealEl) {
+                    revealEl.innerHTML = `<span class="text-xs text-amber-500 font-bold border border-dashed border-amber-300 bg-amber-50 px-2 py-0.5 rounded-full">❓ 谁回来了？</span>`;
+                }
+            }
+        }
+
+        // 一键揭晓所有的门
+        function revealAllDoors() {
+            for (let i = 1; i <= 3; i++) {
+                const door = document.getElementById(`door-${i}`);
+                if (door && !door.classList.contains('open')) {
+                    toggleDoor(i);
+                }
+            }
+        }
+
+        function playDoorCreakEffect() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                osc.type = 'triangle';
+                // 模拟门轴摩擦的吱呀声（频率慢慢升高）
+                osc.frequency.setValueAtTime(150, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.6);
+                
+                gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+                
+                osc.start();
+                osc.stop(ctx.currentTime + 0.6);
+            } catch(e) {}
+        }
+
+        // 第四步 思考问题判断
+        function checkDoorAnswer(num) {
+            const feedback = document.getElementById('door-answer-feedback');
+            if (num === 3) {
+                feedback.innerText = "⭐ 太聪明了！第三次开门，哥哥姐姐、爸爸妈妈、所有人团聚，‘全家的笑声回来了’！";
+                feedback.className = "mt-2 text-sm font-bold text-emerald-600 h-6 animate__animated animate__bounceIn";
+                // 庆祝声
+                playCelebrationChime();
+            } else {
+                feedback.innerText = "❌ 再想想哦！这一次只有部分人回来呢，仔细读读下一段课文！";
+                feedback.className = "mt-2 text-sm font-bold text-rose-500 h-6 animate__animated animate__shakeX";
+            }
+        }
+
+        function playCelebrationChime() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 - E5 - G5 - C6
+                notes.forEach((freq, index) => {
+                    setTimeout(() => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                        osc.start();
+                        osc.stop(ctx.currentTime + 0.3);
+                    }, index * 100);
+                });
+            } catch(e){}
+        }
+
+        // 第五步：生活迁移，模拟发声跟读
+        function playPracticeVoice(type) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            
+            let text = "";
+            let pitch = 1.3; // 偏童音
+            let rate = 0.9;
+
+            if (type === 'dad-welcome') {
+                text = "爸爸，欢迎回来！";
+            } else if (type === 'mom-welcome') {
+                text = "妈妈，我想你！";
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'zh-CN';
+            utterance.pitch = pitch;
+            utterance.rate = rate;
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
